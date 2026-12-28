@@ -1,0 +1,176 @@
+{
+  "status": {
+    "license": {
+      "label": "License",
+      "alt": "License",
+      "url": "https://img.shields.io/github/license/{{OWNER}}/{{REPO}}?style=for-the-badge",
+      "link": "https://github.com/{{OWNER}}/{{REPO}}/blob/{{BRANCH}}/LICENSE",
+      "notes": "Requires a GitHub remote and a LICENSE file. For non-GitHub hosts, use extras.license_spdx instead."
+    },
+    "version_npm": {
+      "label": "Version (npm)",
+      "alt": "npm version",
+      "url": "https://img.shields.io/npm/v/{{PACKAGE}}?style=for-the-badge",
+      "link": "https://www.npmjs.com/package/{{PACKAGE}}",
+      "notes": "Use only when {{PACKAGE}} is published on npm."
+    },
+    "version_pypi": {
+      "label": "Version (PyPI)",
+      "alt": "PyPI version",
+      "url": "https://img.shields.io/pypi/v/{{PACKAGE}}?style=for-the-badge",
+      "link": "https://pypi.org/project/{{PACKAGE}}",
+      "notes": "Use only when {{PACKAGE}} is published on PyPI."
+    },
+    "version_crates": {
+      "label": "Version (crates.io)",
+      "alt": "crates.io version",
+      "url": "https://img.shields.io/crates/v/{{CRATE}}?style=for-the-badge",
+      "link": "https://crates.io/crates/{{CRATE}}",
+      "notes": "Use only when {{CRATE}} is published on crates.io."
+    },
+    "version_release": {
+      "label": "Version (GitHub release fallback)",
+      "alt": "GitHub release",
+      "url": "https://img.shields.io/github/v/release/{{OWNER}}/{{REPO}}?style=for-the-badge",
+      "link": "https://github.com/{{OWNER}}/{{REPO}}/releases",
+      "notes": "Fallback version badge when the project has GitHub releases/tags but is not published to a package registry. Omit if no releases exist."
+    },
+    "ci_github": {
+      "label": "CI (GitHub Actions)",
+      "alt": "CI",
+      "url": "https://img.shields.io/github/actions/workflow/status/{{OWNER}}/{{REPO}}/{{WORKFLOW_FILE}}?branch={{BRANCH}}&style=for-the-badge",
+      "link": "https://github.com/{{OWNER}}/{{REPO}}/actions/workflows/{{WORKFLOW_FILE}}",
+      "notes": "{{WORKFLOW_FILE}} includes the .yml/.yaml extension (e.g., ci.yml) and must exist in .github/workflows/. Optionally add &event=push when the workflow triggers on multiple events. {{BRANCH}} is the default branch (main or master)."
+    },
+    "ci_gitlab": {
+      "label": "CI (GitLab)",
+      "alt": "pipeline status",
+      "url": "https://img.shields.io/gitlab/pipeline-status/{{OWNER}}/{{REPO}}?branch={{BRANCH}}&style=for-the-badge",
+      "link": "{{GITLAB_URL}}/{{OWNER}}/{{REPO}}/-/pipelines",
+      "notes": "Use only when .gitlab-ci.yml exists and the pipeline runs on a public GitLab instance. {{GITLAB_URL}} is e.g. https://gitlab.com."
+    },
+    "stars": {
+      "label": "Stars",
+      "alt": "GitHub stars",
+      "url": "https://img.shields.io/github/stars/{{OWNER}}/{{REPO}}?style=for-the-badge",
+      "link": "https://github.com/{{OWNER}}/{{REPO}}/stargazers",
+      "notes": "GitHub only; omit for non-GitHub repos without a GitHub mirror."
+    }
+  },
+  "social": {
+    "youtube": {
+      "label": "YouTube (subscriber count)",
+      "alt": "YouTube subscribers",
+      "url": "https://img.shields.io/youtube/channel/subscribers/{{CHANNEL_ID}}?style=for-the-badge&logo=youtube&logoColor=white&label=YouTube",
+      "link": "https://www.youtube.com/channel/{{CHANNEL_ID}}",
+      "notes": "{{CHANNEL_ID}} is the channel ID (starts with UC...), not the @handle — the youtube/channel/subscribers endpoint requires a channel ID."
+    },
+    "discord": {
+      "label": "Discord (member count)",
+      "alt": "Discord members",
+      "url": "https://img.shields.io/discord/{{SERVER_ID}}?style=for-the-badge&logo=discord&logoColor=white&label=Discord",
+      "link": "https://discord.gg/{{INVITE_CODE}}",
+      "notes": "{{SERVER_ID}} is the numeric guild ID; live counts only render if the server's Server Widget is enabled in Discord settings. {{INVITE_CODE}} must be a real invite code."
+    },
+    "twitter": {
+      "label": "Twitter (follower count)",
+      "alt": "Twitter followers",
+      "url": "https://img.shields.io/twitter/follow/{{HANDLE}}?style=for-the-badge&logo=twitter&logoColor=white&label=Twitter",
+      "link": "https://twitter.com/{{HANDLE}}",
+      "notes": "{{HANDLE}} without the leading @. For X branding instead, use https://img.shields.io/twitter/follow/{{HANDLE}}?style=for-the-badge&logo=x&logoColor=white&label=X linked to https://x.com/{{HANDLE}}."
+    },
+    "linkedin": {
+      "label": "LinkedIn",
+      "alt": "LinkedIn",
+      "url": "https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white",
+      "link": "https://www.linkedin.com/in/{{HANDLE}}",
+      "notes": "{{HANDLE}} is the public LinkedIn profile slug (e.g., jane-doe). Static branded badge because LinkedIn has no reliable public follower-count endpoint."
+    },
+    "bluesky": {
+      "label": "Bluesky",
+      "alt": "Bluesky",
+      "url": "https://img.shields.io/badge/Bluesky-0285FF?style=for-the-badge&logo=bluesky&logoColor=white",
+      "link": "https://bsky.app/profile/{{HANDLE}}",
+      "notes": "{{HANDLE}} is the Bluesky handle (e.g., jane.bsky.social). Static branded badge because Bluesky has no reliable public follower-count endpoint. Custom label text is optional, e.g. https://img.shields.io/badge/Bluesky-{{HANDLE}}-0285FF?style=for-the-badge&logo=bluesky&logoColor=white."
+    },
+    "twitch": {
+      "label": "Twitch (live status)",
+      "alt": "Twitch status",
+      "url": "https://img.shields.io/twitch/status/{{HANDLE}}?style=for-the-badge&logo=twitch&logoColor=white",
+      "link": "https://twitch.tv/{{HANDLE}}",
+      "notes": "{{HANDLE}} is the Twitch username. Shows online/offline status. For a static branded badge instead, use https://img.shields.io/badge/Twitch-9146FF?style=for-the-badge&logo=twitch&logoColor=white."
+    }
+  },
+  "extras": {
+    "license_spdx": {
+      "label": "License (SPDX static fallback)",
+      "alt": "License",
+      "url": "https://img.shields.io/badge/license-{{LICENSE_SPDX}}-blue?style=for-the-badge",
+      "link": "https://github.com/{{OWNER}}/{{REPO}}/blob/{{BRANCH}}/LICENSE",
+      "notes": "For non-GitHub hosts or when the GitHub license API can't detect a custom license. {{LICENSE_SPDX}} is an SPDX ID such as MIT or Apache-2.0."
+    },
+    "contributors": {
+      "label": "Contributors count",
+      "alt": "Contributors",
+      "url": "https://img.shields.io/github/contributors/{{OWNER}}/{{REPO}}?style=for-the-badge",
+      "link": "https://github.com/{{OWNER}}/{{REPO}}/graphs/contributors",
+      "notes": "GitHub only. Complements the contrib.rocks avatar wall."
+    },
+    "issues": {
+      "label": "Open issues",
+      "alt": "GitHub issues",
+      "url": "https://img.shields.io/github/issues/{{OWNER}}/{{REPO}}?style=for-the-badge",
+      "link": "https://github.com/{{OWNER}}/{{REPO}}/issues",
+      "notes": "GitHub only."
+    },
+    "last_commit": {
+      "label": "Last commit",
+      "alt": "Last commit",
+      "url": "https://img.shields.io/github/last-commit/{{OWNER}}/{{REPO}}?style=for-the-badge",
+      "link": "https://github.com/{{OWNER}}/{{REPO}}/commits/{{BRANCH}}",
+      "notes": "GitHub only. Good alternative to a CI badge when the project has no CI."
+    },
+    "npm_downloads": {
+      "label": "npm downloads",
+      "alt": "npm downloads",
+      "url": "https://img.shields.io/npm/dm/{{PACKAGE}}?style=for-the-badge",
+      "link": "https://www.npmjs.com/package/{{PACKAGE}}",
+      "notes": "Monthly downloads; only when {{PACKAGE}} is published on npm. Prefer over a second version badge, not in addition to it."
+    },
+    "pypi_downloads": {
+      "label": "PyPI downloads",
+      "alt": "PyPI downloads",
+      "url": "https://img.shields.io/pypi/dm/{{PACKAGE}}?style=for-the-badge",
+      "link": "https://pypi.org/project/{{PACKAGE}}",
+      "notes": "Monthly downloads; only when {{PACKAGE}} is published on PyPI."
+    },
+    "prs_welcome": {
+      "label": "PRs welcome",
+      "alt": "PRs welcome",
+      "url": "https://img.shields.io/badge/PRs-welcome-brightgreen?style=for-the-badge",
+      "link": "https://github.com/{{OWNER}}/{{REPO}}/blob/{{BRANCH}}/CONTRIBUTING.md",
+      "notes": "Static badge; only use when external contributions are welcome. Point link to /issues if CONTRIBUTING.md does not exist."
+    },
+    "docs": {
+      "label": "Documentation",
+      "alt": "Documentation",
+      "url": "https://img.shields.io/badge/Docs-Read-2ea44f?style=for-the-badge&logo=readthedocs&logoColor=white",
+      "link": "{{DOCS_URL}}",
+      "notes": "Only include if a hosted docs URL or in-repo docs directory is verified. {{DOCS_URL}} must be a real URL or repository path."
+    },
+    "website": {
+      "label": "Website",
+      "alt": "Website",
+      "url": "https://img.shields.io/badge/Website-Visit-0077B5?style=for-the-badge&logo=googlechrome&logoColor=white",
+      "link": "{{WEBSITE_URL}}",
+      "notes": "Only include when a real project homepage/demo URL is known. {{WEBSITE_URL}} must be a verified URL."
+    },
+    "tech_typescript": {
+      "label": "TypeScript tech badge (example)",
+      "alt": "TypeScript",
+      "url": "https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white",
+      "link": "https://www.typescriptlang.org/",
+      "notes": "Example tech-stack badge. Build others the same way: https://img.shields.io/badge/<Label>-<hexcolor>?style=for-the-badge&logo=<simple-icons-slug>&logoColor=white. Only list languages/frameworks actually used, and avoid crowding the header."
+    }
+  }
+}

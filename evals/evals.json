@@ -1,0 +1,68 @@
+[
+  {
+    "id": 1,
+    "prompt": "improve the README for this project",
+    "expected_output": "An updated README.md in the project root that restructures and upgrades the existing README into the skill's standard format (centered hero, badges, What is this?, Quick Start, project structure, documentation table, contributing, conditional Connect section, star history footer) using verified project facts while preserving accurate custom content from the old README.",
+    "assertions": [
+      "The README has a centered hero block containing the project's real name and a specific tagline derived from the project's actual description.",
+      "Shields.io badges sit directly under or inside the hero, all use style=for-the-badge, and reference real values (owner/repo, package name, workflow file) with 3-5 status badges total.",
+      "A 'What is this?' section explains what the project does and for whom, with concrete feature bullets grounded in the repository's code or manifests rather than generic marketing copy.",
+      "A Quick Start section provides real, copy-pasteable install and run commands that match the detected package manager (lockfile/manifest) and actual script names in package.json/Makefile/pyproject.toml.",
+      "A project structure section lists directories and files that actually exist in the repo and omits node_modules, .git, dist, build, and other hidden or build-artifact folders.",
+      "Every link in the Documentation table resolves to an existing file or verified URL in the project; non-existent docs are not invented.",
+      "The Contributing section includes contrib.rocks contributor avatars with the real owner/repo when the repo has a GitHub remote, or omits them for non-GitHub remotes.",
+      "A 'Connect' section with social badges is present only if real social links exist in project files/metadata; otherwise the Connect heading and section are completely absent.",
+      "If Star History is included, its URLs use the project's real owner/repo rather than placeholders.",
+      "Existing accurate project-specific content from the original README (such as custom configuration notes, roadmap, or acknowledgements) is preserved rather than deleted.",
+      "The finished README contains no {{...}} placeholder tokens, no <owner> style placeholders, and no leftover template instruction HTML comments."
+    ]
+  },
+  {
+    "id": 2,
+    "prompt": "my repo needs a better README, can you make it look professional?",
+    "expected_output": "A polished, professional-looking README.md (even though the user never used the word 'improve' or mentioned badges/templates) with clean visual hierarchy, specific writing, accurate commands and links, and tasteful visual elements (badges, avatars, star history, and a Mermaid diagram only if warranted by project complexity).",
+    "assertions": [
+      "The README is overhauled into a complete, visually polished layout (centered hero with name and tagline, status badges, What is this?, Quick Start, structure, documentation links, contributing) rather than receiving only minor grammar edits to the old text.",
+      "Sections follow a logical professional order: hero and badges first, then What is this?, then Quick Start before reference details, with Contributing and community sections near the end.",
+      "The writing tone is confident, direct, and specific: it states what the project does and why it is useful without hype words like 'revolutionary' or 'blazingly fast' or vague filler.",
+      "All badges share consistent styling (style=for-the-badge), are linked with [![alt](url)](target) Markdown syntax, and only reference packages, licenses, workflows, and repositories that actually exist.",
+      "Quick Start commands are verified against the project's real manifest scripts and lockfile package manager, including environment setup steps like copying .env.example when that file exists.",
+      "Contributor avatars from contrib.rocks and (if present) the Star History footer use the real owner/repo from the git remote.",
+      "If a Mermaid architecture diagram is included, it uses valid mermaid syntax, keeps roughly 5-12 nodes with quoted labels, and only depicts components and dependencies that actually exist in the codebase.",
+      "No links point to placeholder domains like example.com, no anchor targets are invented, and no template placeholders or authoring comments remain."
+    ]
+  },
+  {
+    "id": 3,
+    "prompt": "Generate a README for this project. It's just a small script, nothing fancy.",
+    "expected_output": "A concise, well-proportioned README.md (roughly 60-150 lines, scaled to the script's size) for the small script that clearly states what it does, how to install/run it, and basic usage examples, deliberately omitting heavy open-source boilerplate, architecture diagrams, and contributor/star-history extras.",
+    "assertions": [
+      "The README is short and proportional to a small script (roughly 60-150 lines rather than 300-600 lines of boilerplate) with no unnecessary repetition.",
+      "It clearly states the script's real name and gives a concrete one-line description of what the script actually does.",
+      "It includes a working usage / Quick Start section with real commands matching how this specific script is actually run (e.g., python3 script.py, bash script.sh, or npx/pkg command based on the actual files) and realistic arguments or flags from the code.",
+      "Badges are minimal (0 to 3 status badges at most, only for things that genuinely exist) and never fabricate CI, npm version, or download badges.",
+      "It does not include a Mermaid architecture diagram.",
+      "It does not include large marketing feature lists, a sprawling Documentation table, or deep reference tables that could be replaced by a few lines of usage examples.",
+      "Star History charts and contrib.rocks avatar walls are omitted unless explicitly requested.",
+      "The Connect / social badges section is omitted if the script's files contain no real social links.",
+      "There are no leftover {{...}} placeholders, no template instruction comments, and no invented documentation links."
+    ]
+  },
+  {
+    "id": 4,
+    "prompt": "I want to add some nice badges to my README, the shields.io kind. Can you help?",
+    "expected_output": "An updated README.md where shields.io badges are added or tidied up in a dedicated badge row under the hero (and a conditional Connect section for social badges), all in style=for-the-badge format and backed by real project facts, registries, CI workflows, and social profiles.",
+    "assertions": [
+      "Every added badge uses an https://img.shields.io/ URL with style=for-the-badge in the query string and no mixed badge styles (no flat-square, flat, or plastic).",
+      "Status badges are rendered with proper linked-image Markdown syntax [![alt](badge-url)](link-target) with descriptive alt text and relevant real destinations (LICENSE file, releases/registry page, Actions workflow page, stargazers).",
+      "There are no more than 5 status badges in the header (3-5 is the target range, dropping to 1-2 when fewer facts apply rather than padding).",
+      "License badges reflect a real detected license or LICENSE file, and license/stars badges are only used for GitHub repositories with the correct owner/repo.",
+      "Registry version badges (npm, PyPI, crates.io) are only present when the package name exists in the manifest and is genuinely published to that registry; otherwise the skill omits them or uses a verified GitHub release badge.",
+      "CI badges reference a workflow file that actually exists in .github/workflows/ (including its exact .yml/.yaml filename) or another real detected CI system, with a valid branch parameter.",
+      "Social badges are placed in their own section (Connect) rather than mixed into the header status badges, and only for social profiles that genuinely exist in local project files.",
+      "Dynamic social badge URLs use the right identifiers: YouTube subscriber badges use a UC... channel ID rather than an @handle, Discord member badges use a numeric server ID, and handles contain no leading @ in twitter/follow URLs.",
+      "If the project has no social links in local files, no social badges are fabricated and the Connect section is absent.",
+      "The finished README contains no leftover {{OWNER}}, {{REPO}}, {{CHANNEL_ID}} or other {{...}} placeholders, and existing non-badge README content is left intact and coherent."
+    ]
+  }
+]
